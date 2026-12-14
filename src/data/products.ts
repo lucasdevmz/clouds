@@ -6,7 +6,6 @@ import blusaVermelha from '../assets/blusas/blusa_vermelha.jpg';
 import blusaBrancaComprida from '../assets/blusas/blusa_branca_comprida.jpg';
 import blusaComFlores from '../assets/blusas/blusa_com_flores.jpg';
 import blusaRosaBonita from '../assets/blusas/blusa_rosa_bonita.jpg';
-import blusaVerde from '../assets/blusas/blusa_verde.jpg';
 
 export const STORE_INFO = {
   name: "Vendas de Roupas",
@@ -87,15 +86,6 @@ export const PRODUCTS = [
     price: 21000,
     sizes: ["P", "M", "G"],
     image: blusaRosaBonita,
-    badge: ""
-  },
-  {
-    id: 6,
-    name: "Blusa Esclusiva Moderna",
-    category: "Camisas",
-    price: 21000,
-    sizes: ["P", "M", "G"],
-    image: blusaVerde,
     badge: ""
   }
 ]

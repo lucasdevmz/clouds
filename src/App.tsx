@@ -110,7 +110,7 @@ export default function App() {
       .filter(Boolean)
       .join("\n");
 
-    const url = `https://wa.me{STORE_INFO.whatsapp}?text=${encodeURIComponent(
+    const url = `https://wa.me/${STORE_INFO.whatsapp}?text=${encodeURIComponent(
       message
     )}`;
     window.open(url, "_blank");

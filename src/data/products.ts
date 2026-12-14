@@ -70,5 +70,32 @@ export const PRODUCTS = [
     sizes: ["P", "M", "G"],
     image: blusaBrancaComprida,
     badge: ""
+  },
+  {
+    id: 6,
+    name: "Blusa Moderna Salmão",
+    category: "Camisas",
+    price: 21000,
+    sizes: ["P", "M", "G"],
+    image: blusaComFlores,
+    badge: ""
+  },
+  {
+    id: 6,
+    name: "Blusa Última moda da geração",
+    category: "Camisas",
+    price: 21000,
+    sizes: ["P", "M", "G"],
+    image: blusaRosaBonita,
+    badge: ""
+  },
+  {
+    id: 6,
+    name: "Blusa Esclusiva Moderna",
+    category: "Camisas",
+    price: 21000,
+    sizes: ["P", "M", "G"],
+    image: blusaVerde,
+    badge: ""
   }
-];
+]

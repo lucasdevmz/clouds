@@ -1,14 +1,34 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { PRODUCTS, STORE_INFO } from "./data/products";
 import "./App.css";
 
+interface Product {
+  id: number;
+  name: string;
+  category: string;
+  price: number;
+  sizes: string[];
+  image: string;
+  badge?: string;
+}
+
+interface CartItem {
+  key: string;
+  id: number;
+  name: string;
+  price: number;
+  size: string;
+  image: string;
+  qty: number;
+}
+
 export default function App() {
-  const [selectedCategory, setSelectedCategory] = useState("Todos");
-  const [selectedSizes, setSelectedSizes] = useState({});
-  const [cart, setCart] = useState([]);
-  const [isCartOpen, setIsCartOpen] = useState(false);
-  const [customerName, setCustomerName] = useState("");
-  const [deliveryZone, setDeliveryZone] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<string>("Todos");
+  const [selectedSizes, setSelectedSizes] = useState<Record<number, string>>({});
+  const [cart, setCart] = useState<CartItem[]>([]);
+  const [isCartOpen, setIsCartOpen] = useState<boolean>(false);
+  const [customerName, setCustomerName] = useState<string>("");
+  const [deliveryZone, setDeliveryZone] = useState<string>("");
 
   const categories = ["Todos", ...new Set(PRODUCTS.map((p) => p.category))];
 
@@ -17,15 +37,15 @@ export default function App() {
       ? PRODUCTS
       : PRODUCTS.filter((p) => p.category === selectedCategory);
 
-  const formatPrice = (value) => {
+  const formatPrice = (value: number): string => {
     return value.toLocaleString("pt-AO") + " " + STORE_INFO.currency;
   };
 
-  const handleSizeSelect = (productId, size) => {
+  const handleSizeSelect = (productId: number, size: string) => {
     setSelectedSizes((prev) => ({ ...prev, [productId]: size }));
   };
 
-  const addToCart = (product) => {
+  const addToCart = (product: Product) => {
     const chosenSize = selectedSizes[product.id] || product.sizes[0];
     const itemKey = `${product.id}-${chosenSize}`;
 
@@ -53,7 +73,7 @@ export default function App() {
     setIsCartOpen(true);
   };
 
-  const updateQty = (key, delta) => {
+  const updateQty = (key: string, delta: number) => {
     setCart((prev) =>
       prev
         .map((item) =>
@@ -90,7 +110,7 @@ export default function App() {
       .filter(Boolean)
       .join("\n");
 
-    const url = `https://wa.me/${STORE_INFO.whatsapp}?text=${encodeURIComponent(
+    const url = `https://wa.me{STORE_INFO.whatsapp}?text=${encodeURIComponent(
       message
     )}`;
     window.open(url, "_blank");
@@ -112,7 +132,7 @@ export default function App() {
             onClick={() => setIsCartOpen(true)}
             aria-label="Abrir Sacola"
           >
-           🛍️ Sacola <span className="badge-count">{totalItems}</span>
+            🛍️ Sacola <span className="badge-count">{totalItems}</span>
           </button>
         </div>
       </header>
